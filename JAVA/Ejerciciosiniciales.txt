@@ -1,0 +1,296 @@
+//Ejercicio1
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner =new Scanner(System.in);
+        int n1,n2,n3;
+        System.out.print("");
+        System.out.print("Ingrese un número1: ");
+        n1= scanner.nextInt();
+        System.out.print("");
+        System.out.print("Ingrese un número2: ");
+        n2= scanner.nextInt();
+        System.out.print("");
+        System.out.print("Ingrese un número3: ");
+        n3= scanner.nextInt();
+        System.out.print("");
+        //Suma
+        int suma= n1+n2+n3;
+        //Promedio
+        double promedio=suma/3.0;
+        //Producto
+        int producto=n1*n2*n3;
+        //Mayor
+        int mayor=Math.max(n1,Math.max(n2,n3));
+        //Menor
+        int menor=Math.min(n1,Math.max(n2,n3));
+
+        System.out.println("Suma: "+suma);
+        System.out.println("Promedio: "+promedio);
+        System.out.println("Producto: "+producto);
+        System.out.println("Mayor: "+mayor);
+        System.out.println("Menor: "+menor);
+    }
+    }
+
+//Ejercicio2
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner =new Scanner(System.in);
+        System.out.print("");
+        System.out.print("Ingrese un número: ");
+        int n= scanner.nextInt();
+        if(n%2==0){
+            System.out.print("");
+            System.out.println(n+" Es un número par");
+        }else{
+            System.out.print("");
+            System.out.println(n+" Es un número impar");
+        }
+    }
+}
+
+//Ejercicio3
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner =new Scanner(System.in);
+        int x,n;
+        int cont=0;
+
+        System.out.print("");
+        System.out.print("Ingrese un número para iniciar: ");
+        x= scanner.nextInt();
+        System.out.print("");
+        System.out.print("Ingrese cantidad de n° primos: ");
+        n=scanner.nextInt();
+        while(cont<n){
+            int divisor=0;
+            for(int i=1;i<=x;i++){
+                if(x%i==0){
+                    divisor++;
+                }
+            }
+            if (divisor==2){
+                System.out.println(x);
+                cont++;
+            }
+            x++;
+        }
+        }
+    }
+
+//Ejercicio4
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner =new Scanner(System.in);
+        System.out.print("");
+        System.out.print("Ingrese un número: ");
+        int n= scanner.nextInt();
+        if (n>=0 && n<=9){
+            System.out.print("");
+            System.out.print("El número "+n+" se encuentra entre cero y nueve");
+        }else{
+            System.out.print("");
+            System.out.print("El número "+n+" NO se encuentra entre cero y nueve");
+        }
+    }
+}
+
+//Ejercicio5
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner =new Scanner(System.in);
+        System.out.print("");
+        System.out.print("Ingrese su peso en la Tierra (kg): ");
+        double pesotierra= scanner.nextInt();
+        double pesoluna=pesotierra * 0.17;;
+        System.out.print("Su peso en la Luna es: "+pesoluna+"kg");
+    }
+    }
+
+//Ejercicio6
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("");
+        int num;
+        int contador;
+        do{
+            System.out.print("Ingrese un número entero: ");
+            num=scanner.nextInt();
+            int aux=num;
+            contador=0;
+            //Contar dígitos
+            while(aux!=0){
+                aux=aux/10;
+                contador++;
+            }
+            if(contador!=5){
+                System.out.println("Error: debe tener exactamente 5 dígitos");
+            }
+        }while(contador!=5);
+        int[] digitos = new int[5];
+        //Cargar vec
+        for(int i=4;i >= 0; i--){
+            digitos[i] = num % 10;
+            num = num / 10;
+        }
+        int suma = 0;
+
+        // Sumar vector
+        for (int i = 0; i < 5; i++) {
+            suma += digitos[i];
+        }
+        System.out.println("La suma de los dígitos es: " + suma);
+    }
+}
+
+//Ejercicio7
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int a;
+        System.out.println("Ingrese un valor en pesos");
+        a=scanner.nextInt();
+        int mil=0;
+        int cien=0;
+        int diez=0;
+        System.out.println("Se necesitan:");
+        if (a>=1000) {
+            while (a >= 1000) {
+                a = a - 1000;
+                mil++;
+            }
+            System.out.println(mil + " billetes de 1000");
+        }
+        if (a>=100){
+            while (a>=100){
+                a=a-100;
+                cien++;
+            }
+            System.out.println(cien+" billetes de 100");
+        }
+        if (a>=10){
+            while (a>=10){
+                a=a-10;
+                diez++;
+            }
+            System.out.println(diez+" billetes de 10");
+        }
+        System.out.println(a+" monedas");
+    }
+}
+
+//Ejercicio8
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner teclado = new Scanner(System.in);
+
+        int opcion;
+        int peso;
+        int altura;
+        double imc;
+
+        System.out.println("1. Libras y pulgadas");
+        System.out.println("2. Kilogramos y metros");
+        opcion = teclado.nextInt();
+
+        if (opcion == 1) {
+            System.out.println("Ingrese peso en libras:");
+            peso = teclado.nextInt();
+
+            System.out.println("Ingrese altura en pulgadas:");
+            altura = teclado.nextInt();
+
+            imc = (peso * 703.0) / (altura * altura);
+
+        } else if (opcion == 2) {
+            System.out.println("Ingrese peso en kg:");
+            peso = teclado.nextInt();
+
+            System.out.println("Ingrese altura en metros:");
+            altura = teclado.nextInt();
+
+            imc = peso / (altura * altura);
+
+        } else {
+            System.out.println("Opcion invalida");
+            return;
+        }
+
+        System.out.println("IMC: " + imc);
+
+        if (imc < 18.5) {
+            System.out.println("Bajo peso");
+        }
+        if (imc >= 18.5 && imc <= 24.9) {
+            System.out.println("Normal");
+        }
+        if (imc >= 25 && imc <= 29.9) {
+            System.out.println("Sobrepeso");
+        }
+        if (imc >= 30) {
+            System.out.println("Obeso");
+        }
+    }
+}
+
+//Ejercicio9
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner teclado = new Scanner(System.in);
+        int min = 1;
+        int max = 1000;
+        int intento;
+        int contador = 0;
+        char r;
+
+        while (contador < 10) {
+
+            intento = (min + max) / 2;
+            System.out.println("¿Es " + intento + "? (<, >, =)");
+            r = teclado.next().charAt(0);
+
+            contador++;
+
+            if (r == '=') {
+                System.out.println("Adivinado en " + contador + " intentos");
+                break;
+            }
+
+            if (r == '>') {
+                min = intento + 1;
+            }
+
+            if (r == '<') {
+                max = intento - 1;
+            }
+
+            if (min > max) {
+                System.out.println("Trampa");
+                break;
+            }
+        }
+
+        if (contador == 10) {
+            System.out.println("No se pudo en 10 intentos");
+        }
+    }
+}
